@@ -249,8 +249,8 @@ html{
 }
 
 .news-item:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    transform: translateY(-4px);  /*稍微往上移動，產生立體感*/
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);  /*8px是垂直偏移 20px是模糊程度 0.08是陰影不透明度*/
 }
 
 .news-date {
@@ -262,7 +262,7 @@ html{
     border-radius: 8px;
 
     display: flex;
-    flex-direction: column;
+    flex-direction: column;  /*橫向要上下column or 左右row排*/
     align-items: center;
 }
 
@@ -316,10 +316,97 @@ html{
     padding: 14px 28px;
     border-radius: 5px;
     text-decoration: none;
-    transition: 0.3s;
+    transition: 0.3s;  /*樣式變化過程持續0.3秒*/
 }
 
 .btn-more:hover {
     background-color: #142C49;
     color: white;
 }
+
+
+/* Events Section */
+
+.events {
+    padding: 80px 40px;
+    background-color: white;
+}
+
+.events-container {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /*將容器劃分為三個等寬的欄位*/
+    gap: 30px;
+}
+
+.event-card {
+    background-color: white;
+    border: 1px solid #E5E8ED;
+    border-radius: 12px;
+    overflow: hidden;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: 0.3s;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.event-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+.event-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+
+.event-content {
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+}
+
+.event-category {
+    color: #B38A32;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.event-content h3 {
+    color: #142C49;
+    font-size: 23px;
+    margin: 12px 0;
+}
+
+.event-content p {
+    color: #666;
+    line-height: 1.8;
+}
+
+.event-link {
+    display: inline-block;
+    color: #142C49;
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+.event-link:hover {
+    color: #B38A32;
+}
+
+.events-more {
+    text-align: center;
+    margin-top: 40px;
+}
+

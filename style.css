@@ -345,7 +345,7 @@ html{
     background-color: white;
     border: 1px solid #E5E8ED;
     border-radius: 12px;
-    overflow: hidden;
+    overflow: hidden;  /*有四種 visible, hidden, scroll, auto*/
 
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
     transition: 0.3s;
@@ -362,7 +362,14 @@ html{
 .event-card img {
     width: 100%;
     height: 230px;
-    object-fit: cover;
+    /*object-fit有五種 
+    cover 保持比例，填滿區域，可能裁剪
+    contain 保持比例，完整顯示，可能留白
+    fill 强制填滿，可能變形（預設值）
+    none 維持圖片原始尺寸
+    scale-down 必要時等比例縮小圖片
+    */
+    object-fit: cover;  /*保持圖片比例，填滿指定範圍，必要時裁切圖片*/
     display: block;
 }
 
@@ -410,3 +417,364 @@ html{
     margin-top: 40px;
 }
 
+
+/* Footer Section */
+
+.footer {
+    background-color: #142C49;
+    color: white;
+    padding: 60px 40px 0;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;  /*跟event的不一樣 這個是不等寬*/
+    gap: 50px;
+
+    padding-bottom: 40px;
+}
+
+/* Footer Logo */
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-logo img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.footer-logo h3 {
+    margin: 0 0 5px;
+    font-size: 22px;
+}
+
+.footer-logo span {
+    color: #B9C8D8;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.footer-about p {
+    color: #B9C8D8;
+    line-height: 1.8;
+}
+
+.footer-about .footer-slogan {
+    color: #F4C64D;
+}
+
+/* Footer Headings */
+
+.footer-links h3,
+.footer-contact h3 {
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.footer-links h3::after,
+.footer-contact h3::after {  /*::after 被稱爲Pseudo-alement(僞元素)*/
+    content: "";
+    display: block;
+    width: 90px;
+    height: 3px;
+    background-color: #F4C64D;
+    margin-top: 12px;
+}
+
+/* Quick Links */
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a,
+.footer-contact a {
+    color: #B9C8D8;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover,
+.footer-contact a:hover {
+    color: #F4C64D;
+}
+
+.footer-contact p {
+    color: #B9C8D8;
+    line-height: 1.6;
+}
+
+/*School Address*/
+.footer-contact .school-address p{
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* Social Media */
+
+.social-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.social-links a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    text-decoration: none;
+
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    background-color: #F4C64D;
+    color: #142C49;
+}
+
+/* Copyright */
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 20px 0;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #B9C8D8;
+    font-size: 14px;
+    margin: 0;
+}
+
+
+/* Hamburger Menu */
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    border-radius: 3px;
+}
+
+
+/* Tablet Responsive Design */
+
+@media (max-width: 1024px) {
+
+    .navbar {
+        padding: 15px 25px;
+        position: relative;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+
+        background-color: #142C49;
+        padding: 15px 25px;
+        gap: 0;
+        z-index: 1000;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 12px 0;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .about-container {
+        gap: 30px;
+    }
+
+    .events-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+}
+
+
+/* Mobile Responsive Design */
+
+@media (max-width: 768px) {
+
+    /* Navigation Bar */
+
+    .navbar {
+        padding: 12px 20px;
+    }
+
+    .logo img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .logo a {
+        font-size: 20px;
+    }
+
+    /* Hero Section */
+
+    .hero {
+        min-height: 70vh;
+        padding: 40px 20px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .hero-buttons {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    /* Section Spacing */
+
+    .about,
+    .news,
+    .events {
+        padding: 50px 20px;
+    }
+
+    .section-heading {
+        margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    /* About Section */
+
+    .about-container {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .about-image,
+    .about-content {
+        width: 100%;
+    }
+
+    .about-content h3 {
+        font-size: 24px;
+    }
+
+    .about-content p {
+        font-size: 16px;
+    }
+
+    /* Latest News */
+
+    .news-item {
+        padding: 15px;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    .news-date {
+        min-width: 65px;
+        padding: 10px;
+    }
+
+    .news-date .day {
+        font-size: 28px;
+    }
+
+    .news-date .month {
+        font-size: 11px;
+    }
+
+    .news-content h3 {
+        font-size: 18px;
+    }
+
+    .news-content p {
+        font-size: 14px;
+    }
+
+    /* Events Section */
+
+    .events-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    .event-card img {
+        height: 220px;
+    }
+
+    /* Footer Section */
+
+    .footer {
+        padding: 40px 20px 0;
+    }
+
+    .footer-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 35px;
+    }
+
+    .footer-bottom p {
+        font-size: 12px;
+    }
+}

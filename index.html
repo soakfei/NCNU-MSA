@@ -18,7 +18,19 @@
           </div>
         </div>
 
-        <ul class="nav-links">
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="開啟導覽選單"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <ul class="nav-links" id="nav-links">
           <li><a href="index.html">首頁</a></li>
           <li><a href="about.html">關於我們</a></li>
           <li><a href="news.html">最新消息</a></li>
@@ -217,7 +229,105 @@
       </section>
     </main>
 
-    <footer></footer>
+    <footer>
+      <!-- Footer Section -->
+
+      <footer class="footer">
+        <div class="footer-container">
+          <!-- 第一欄：同學會介紹 -->
+
+          <div class="footer-about">
+            <div class="footer-logo">
+              <img src="images/logo.png" alt="暨馬 Logo" />
+
+              <div>
+                <h3>暨馬同學會</h3>
+                <span>NCNU MSA</span>
+              </div>
+            </div>
+
+            <p>國立暨南國際大學馬來西亞同學會</p>
+
+            <p class="footer-slogan">異鄉求學，暨馬為家。</p>
+
+            <div class="social-links">
+              <!--targer='_blank' 意思是在新的分頁開啓鏈接
+                  rel="noopener noreferrer“ 用來提升外部鏈接的安全性及隱私性
+                  -->
+              <a href="#" aria-label="Facebook">FB</a>
+              <a
+                href="https://www.instagram.com/ncnu_msia/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                >IG</a
+              >
+              <a
+                href="mailto:ncnumsa@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Email"
+              >
+                ✉</a
+              >
+            </div>
+          </div>
+
+          <!-- 第二欄：快速連結 -->
+
+          <div class="footer-links">
+            <h3>快速連結</h3>
+
+            <ul>
+              <li><a href="index.html">首頁</a></li>
+              <li><a href="about.html">關於我們</a></li>
+              <li><a href="news.html">最新消息</a></li>
+              <li><a href="events.html">活動資訊</a></li>
+              <li><a href="freshmen.html">新生專區</a></li>
+              <li><a href="guide.html">生活指南</a></li>
+            </ul>
+          </div>
+
+          <!-- 第三欄：聯絡資訊 -->
+
+          <div class="footer-contact">
+            <h3>聯絡我們</h3>
+
+            <div class="school-address">
+              <p>國立暨南國際大學,</p>
+              <p>南投縣埔里鎮,</p>
+              <p>大學路1號</p>
+            </div>
+
+            <p>
+              <a href="#">Facebook:</a>
+            </p>
+
+            <p>
+              <a href="https://www.instagram.com/ncnu_msia/"
+                >Instagram:ncnu_msia</a
+              >
+            </p>
+
+            <p>
+              <a
+                href="mailto:ncnumsa@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Email:ncnumsa@gmail.com
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <!-- 版權資訊 -->
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 NCNU MSA. All Rights Reserved.</p>
+          <!--&copy;會顯示成©-->
+        </div>
+      </footer>
+    </footer>
 
     <script src="script.js"></script>
   </body>
